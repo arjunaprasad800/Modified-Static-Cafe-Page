@@ -1,0 +1,113 @@
+// This app is made by TwoptJabs Family
+// Social Support: Respected Ex Member of parliament, Sir AKM Bahauddin Bahar, 
+// Respected leader, Sujon Das & Crew
+
+// Courses Admins: Eagle Community Of Cumilla-
+// (Sir Bishwajit Das, Sir Subhashish Sutradhar, Sir Kafi, Sir Pritom, 
+// Sir Kishor Das)
+// Psycho Family Community Of Cumilla
+// Comilla Hindu & Muslim Community
+// Cumilla Jhawtala Community
+// Cumilla Business Community
+
+// Senior Strategists:
+// Dr. Md. Ashiqur Rahman , Dr. Md. Kamal Hossain,
+// & Dr. Mithun Kumar Das (Comilla University)
+
+// Mentored by : Jibon Sir, Nasir Sir, Sir Akhi Alam Rocky 
+// & Sir Ariful Islam (Comilla University),
+// Sir Tahsin Tofa (CyberJaya), Sir Rabby Ananto (Precogit GmbH) & 
+// Sir Mohit Roy Sidd ( Overseas Study & Migration Services - Bangladesh)
+
+// Funding By: Madam Payal Rani Das, Cumilla Midtown Hospital Respected Staffs 
+// Apu Sir, Ratan Debnath Sir & Madam Juli Rani Das
+
+// Idea Proposed By: Pricila ,  Noor, Arjuna
+
+// TwoptJabs Team: Pricila, Arjuna, Asad, Hani, Razzak, Sabby, Noor, Sadman, 
+// Antor Saha, Mehedi, Nayan, Ziaul, Simran, Rimon, Sayedur Rahman
+
+// Special Thanks to: Comilla University, Google , Nasa ,
+// Comilla Workers' Community, Ranbir Datta Hemal, Sajib Das,
+// Sir Kishan Prashad, Jarin Hasan Mahin & Omar Aziz (Batchmates),
+// Sir Shammi Das , Deeptonil Roy, Eagle Tech Community Of Cumilla, 
+// Sharmishta & Sir Hridoy Das , Amrita Prasad , Anindha Ghosh,
+// Sir Md. Hasan, Rabiul Sir, Sir Tapash Prasad, Sir Harun Rashid Majumder, 
+// Sir Joynal Abedin, Kanchon Sir,
+// & Kironmoy Sir
+
+
+
+
+
+
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> "Liton Tea Stall ChatBot"
+    <div id="chat-container">
+        <div id="chat-box" style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:scroll;">
+            <!-- Chat messages will appear here -->
+        </div>
+        <input type="text" id="user-input" placeholder="Type your message..." style="width:80%;">
+        <button id="send-btn">Send</button>
+        aync function fetchResponse(message) {
+            if (!message) return "Please enter a message.";
+        } else{
+            if message== True{
+                return 'Processing your request...';
+            }try{
+                fetchResponse(message);
+                postMessageToChatBox('You: ' + message);
+            
+            }except Error{
+                return 'Error occurred while processing your request.';
+            }
+        }
+</body>
+</html>
+
+
+
+
+
+
+
+from flask import Flask, request, jsonify, render_template
+import nltk
+from nltk import word_tokenize
+import spacy
+app = Flask(__name__)
+nltk.download('punkt')
+
+dep_parser = nlp.get_pipe("parser")
+
+def chat_container(response):
+    response= fetch_response(chat_container)
+    return {"response": response}
+    def chat_box(user_input):
+        user_input="Type your message..."
+        
+        if user_input == response:
+            return jsonify({"response": "Hello! How can I assist you today?"})
+        elif user_input == "The order status":
+            return jsonify({"response": "Your order is being processed and will be delivered soon."})
+        else:
+            return jsonify({"response": "I'm sorry, I didn't understand that. Could you please rephrase?"})
+@app.route('/')
+def render_template():
+    return render_template('index.html')
+@app.route('/chat', methods=['POST'])
+def chat():
+    user_input = request.json.get('message')
+    response = chat_box(user_input)
+    return jsonify(response)
+    return dep_parser
+
+if __name__ == '__main__':
+    app.run(debug=True)

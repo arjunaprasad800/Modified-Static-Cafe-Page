@@ -1,0 +1,28 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> "Liton Tea Stall ChatBot"
+    <div id="chat-container">
+        <div id="chat-box" style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:scroll;">
+            <!-- Chat messages will appear here -->
+        </div>
+        <input type="text" id="user-input" placeholder="Type your message..." style="width:80%;">
+        <button id="send-btn">Send</button>
+        aync function fetchResponse(message) {
+            if (!message) return "Please enter a message.";
+        } else{
+            if message== True{
+                return 'Processing your request...';
+            }try{
+                fetchResponse(message);
+                postMessageToChatBox('You: ' + message);
+            
+            }except Error{
+                return 'Error occurred while processing your request.';
+            }
+        }
+</body>
+</html>
